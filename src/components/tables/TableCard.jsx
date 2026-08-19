@@ -1,9 +1,8 @@
 import { getRandomBG } from "../../utils";
 
-const TableCard = ({ key, name, status, initials }) => {
+const TableCard = ({ name, status, initials }) => {
   return (
     <div
-      key={key}
       className="w-75 hover:bg-[#2c2c2c] bg-[#262626] p-4 rounded-lg mb-4 cursor-pointer"
     >
       <div className="flex items-center justify-between px-1">
