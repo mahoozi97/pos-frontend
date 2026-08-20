@@ -35,6 +35,7 @@ const Tables = () => {
         {tables.map((table) => {
           return (
             <TableCard
+              id={table.id}
               key={table.id}
               name={table.name}
               status={table.status}

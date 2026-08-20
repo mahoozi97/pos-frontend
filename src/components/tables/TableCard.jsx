@@ -1,8 +1,16 @@
+import { useNavigate } from "react-router";
 import { getRandomBG } from "../../utils";
 
 const TableCard = ({ name, status, initials }) => {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    if (status === "Booked") return;
+    navigate("/menu");
+  };
   return (
     <div
+      onClick={handleClick}
       className="w-75 hover:bg-[#2c2c2c] bg-[#262626] p-4 rounded-lg mb-4 cursor-pointer"
     >
       <div className="flex items-center justify-between px-1">
