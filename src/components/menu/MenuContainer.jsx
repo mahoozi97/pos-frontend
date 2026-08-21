@@ -1,6 +1,7 @@
 import { GrRadialSelected } from "react-icons/gr";
 import { menus } from "../../constant";
 import { useState } from "react";
+import { FaShoppingCart } from "react-icons/fa";
 
 const MenuContainer = () => {
   const [selected, setSelected] = useState(menus[0]);
@@ -25,9 +26,9 @@ const MenuContainer = () => {
               className="flex flex-col items-center justify-between p-4 rounded-lg h-25 cursor-pointer"
               style={{ backgroundColor: menu.bgColor }}
               onClick={() => {
-                setSelected(menu)
-                setItemId(0)
-                setItemCount(0)
+                setSelected(menu);
+                setItemId(0);
+                setItemCount(0);
               }}
             >
               <div className="flex items-center justify-between w-full">
@@ -55,10 +56,13 @@ const MenuContainer = () => {
               key={item.id}
               className="flex flex-col items-start justify-between p-4 rounded-lg h-30 cursor-pointer bg-[#1a1a1a] hover:bg-[#2a2a2a]"
             >
-              <div className="flex items-center justify-between w-full">
-                <h1 className="text-[#f5f5f5] text-lg font-semibold">
-                  {item.icon} {item.name}
+              <div className="flex items-center justify-between w-full mb-2">
+                <h1 className="text-[#f5f5f5] text-md font-semibold">
+                  {item.name}
                 </h1>
+                <button className="bg-[#2e4a40] text-[#02ca3a] p-2 rounded-lg">
+                  <FaShoppingCart size={20} />
+                </button>
               </div>
               <div className="flex items-center justify-between w-full">
                 <p className="text-[#f5f5f5] text-lg font-bold">
