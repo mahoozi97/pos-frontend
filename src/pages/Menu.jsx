@@ -2,6 +2,9 @@ import MenuContainer from "../components/menu/MenuContainer";
 import BackButton from "../components/shared/BackButton";
 import BottomNav from "../components/shared/BottomNav";
 import { MdRestaurantMenu } from "react-icons/md";
+import CustomerInfo from "../components/menu/CustomerInfo";
+import CartInfo from "../components/menu/CartInfo";
+import Bill from "../components/menu/Bill";
 
 const Menu = () => {
   return (
@@ -32,7 +35,16 @@ const Menu = () => {
         <MenuContainer />
       </div>
       {/* Right Div */}
-      <div className="flex-1 bg-blue-500"></div>
+      <div className="flex-1 bg-[#1a1a1a] mt-4 mr-3 h-205 rounded-lg pt-2 mb-50">
+        {/* Customer Info */}
+        <CustomerInfo />
+        <hr className="border-[#2a2a2a] border-t-2" />
+        {/* Cart Items */}
+        <CartInfo />
+        <hr className="border-[#2a2a2a] border-t-2" />
+        {/* Bills */}
+        <Bill />
+      </div>
       <BottomNav />
     </section>
   );
