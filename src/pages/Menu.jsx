@@ -5,8 +5,11 @@ import { MdRestaurantMenu } from "react-icons/md";
 import CustomerInfo from "../components/menu/CustomerInfo";
 import CartInfo from "../components/menu/CartInfo";
 import Bill from "../components/menu/Bill";
+import { useSelector } from "react-redux";
 
 const Menu = () => {
+  // get customer data from store by slice name
+  const customerData = useSelector((state) => state.customer);
   return (
     // h-[calc(100vh-5rem)]
     <section className="bg-[#1f1f1f]   overflow-hidden flex gap-3">
@@ -24,9 +27,11 @@ const Menu = () => {
               <MdRestaurantMenu className="text-[#f5f5f5] text-4xl" />
               <div className="hidden sm:flex flex-col items-start">
                 <h1 className="text-md text-[#f5f5f5] font-semibold">
-                  Cutomer name
+                  {customerData.customerName || "Customer Name"}
                 </h1>
-                <p className="text-xs text-[#ababab] font-medium">table 2</p>
+                <p className="text-xs text-[#ababab] font-medium">
+                  {customerData.tableNo || "N/A"}
+                </p>
               </div>
             </div>
           </div>

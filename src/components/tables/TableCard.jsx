@@ -1,16 +1,21 @@
 import { useNavigate } from "react-router";
 import { getRandomBG } from "../../utils";
+import { useDispatch } from "react-redux";
+import { updateTable } from "../../redux/slices/customerSlice";
 
-const TableCard = ({ name, status, initials }) => {
+const TableCard = ({ name, status, initials, seats }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const handleClick = () => {
+  const handleClick = (name) => {
     if (status === "Booked") return;
+    // update customer data in store
+    dispatch(updateTable({ tableNo: name }));
     navigate("/menu");
   };
   return (
     <div
-      onClick={handleClick}
+      onClick={() => handleClick(name)}
       className="w-75 hover:bg-[#2c2c2c] bg-[#262626] p-4 rounded-lg mb-4 cursor-pointer"
     >
       <div className="flex items-center justify-between px-1">
@@ -26,6 +31,9 @@ const TableCard = ({ name, status, initials }) => {
           {initials}
         </h1>
       </div>
+      <p className="text-[#ababab] text-xs">
+        Seats: <span className="text-[#f5f5f5]">{seats}</span>
+      </p>
     </div>
   );
 };
