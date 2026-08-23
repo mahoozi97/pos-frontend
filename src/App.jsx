@@ -1,11 +1,13 @@
-import { Route, Router, Routes } from "react-router";
+import { Route, Routes, useLocation } from "react-router";
 import { Auth, Home, Menu, Orders, Tables } from "./pages";
 import Headers from "./components/shared/Headers";
 
 export const App = () => {
+  const location = useLocation();
+  const hideHeaderRoutes = ["/auth"];
   return (
     <>
-      <Headers />
+      {!hideHeaderRoutes.includes(location.pathname) && <Headers />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/auth" element={<Auth />} />
