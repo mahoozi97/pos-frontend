@@ -2,18 +2,51 @@ import { GrRadialSelected } from "react-icons/gr";
 import { menus } from "../../constant";
 import { useState } from "react";
 import { FaShoppingCart } from "react-icons/fa";
+import { addItems } from "../../redux/slices/cartSlice";
+import { useDispatch } from "react-redux";
 
 const MenuContainer = () => {
   const [selected, setSelected] = useState(menus[0]);
   const [itemCount, setItemCount] = useState(0);
   const [itemId, setItemId] = useState();
+
+  const dispatch = useDispatch();
+
   const increment = (id) => {
-    setItemId(id);
-    setItemCount((prev) => prev + 1);
+    if (itemId !== id) {
+      // If clicking a new item, set its ID and start the count at 1
+      setItemId(id);
+      setItemCount(1);
+    } else {
+      // If clicking the same item, just increase it
+      setItemCount((prev) => prev + 1);
+    }
   };
+
   const decrement = (id) => {
-    setItemId(id);
-    setItemCount((prev) => (prev > 0 ? prev - 1 : 0));
+    if (itemId !== id) {
+      // If clicking minus on a new item, do nothing or reset
+      setItemId(id);
+      setItemCount(0);
+    } else {
+      setItemCount((prev) => (prev > 0 ? prev - 1 : 0));
+    }
+  };
+
+  const handleAddToCart = (item) => {
+    if (item.id !== itemId) return;
+    if (itemCount === 0) return;
+    const { name, price } = item;
+    const newObj = {
+      id: new Date(),
+      name,
+      pricePerQuantity: price,
+      quantity: itemCount,
+      price: price * itemCount,
+    };
+
+    dispatch(addItems(newObj));
+    setItemCount(0);
   };
 
   return (
@@ -60,7 +93,10 @@ const MenuContainer = () => {
                 <h1 className="text-[#f5f5f5] text-md font-semibold">
                   {item.name}
                 </h1>
-                <button className="bg-[#2e4a40] text-[#02ca3a] p-2 rounded-lg">
+                <button
+                  onClick={() => handleAddToCart(item)}
+                  className="bg-[#2e4a40] text-[#02ca3a] p-2 rounded-lg"
+                >
                   <FaShoppingCart size={20} />
                 </button>
               </div>
