@@ -14,16 +14,16 @@ const customerSlice = createSlice({
   reducers: {
     setCustomer: (state, action) => {
       const { name, phone, guests } = action.payload;
-      ((state.orderId = `${Date.now()}`),
-        (state.customerName = name),
-        (state.customerPhone = phone),
-        (state.guests = guests));
+      state.orderId = `${Date.now()}`;
+      state.customerName = name;
+      state.customerPhone = phone;
+      state.guests = guests;
     },
     removeCustomer: (state) => {
-      ((state.customerName = ""),
-        (state.customerPhone = ""),
-        (state.guests = 0),
-        (state.tableNo = ""));
+      state.customerName = "";
+      state.customerPhone = "";
+      state.guests = 0;
+      state.tableNo = "";
     },
     updateTable: (state, action) => {
       state.tableNo = action.payload.tableNo;
