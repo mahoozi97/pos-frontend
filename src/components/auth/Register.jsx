@@ -1,16 +1,34 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { signUp } from "../../https";
+import { useMutation } from "@tanstack/react-query";
+import { enqueueSnackbar } from "notistack";
 
-const Register = () => {
+const Register = ({ setIsRegister }) => {
   const { register, handleSubmit } = useForm();
   const [userRole, setUserRole] = useState("");
 
   const onSubmit = (data) => {
     data.role = userRole;
-    console.log(data);
-
-    // API........
+    registerMutation.mutate(data);
   };
+
+  const registerMutation = useMutation({
+    mutationFn: (reqData) => signUp(reqData),
+    onSuccess: (res) => {
+      const { data } = res;
+      enqueueSnackbar(data.message, { variant: "success" });
+
+      setTimeout(() => {
+        setIsRegister(false);
+      }, 1500);
+    },
+    onError: (error) => {
+      const { res } = error;
+      console.log(res.data.message);
+      enqueueSnackbar(res.data.message, { variant: "error" });
+    },
+  });
 
   return (
     <div>
@@ -49,7 +67,7 @@ const Register = () => {
           </label>
           <div className="flex items-center rounded-lg p-5 px-4 bg-[#1f1f1f]">
             <input
-              type="number"
+              type="text"
               placeholder="Enter employee phone"
               className="bg-transparent flex-1 text-white focus:outline-none"
               {...register("phone", { required: true })}

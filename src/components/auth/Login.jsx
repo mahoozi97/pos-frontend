@@ -1,11 +1,35 @@
+import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
+import { login } from "../../https";
+import { enqueueSnackbar } from "notistack";
+import { useDispatch } from "react-redux";
+import { setUser } from "../../redux/slices/userSlice";
+import { useNavigate } from "react-router";
 
 const Login = () => {
   const { register, handleSubmit } = useForm();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const onSubmit = (data) => {
-    // API
+    loginMutation.mutate(data);
   };
+
+  const loginMutation = useMutation({
+    mutationFn: (reqData) => login(reqData),
+    onSuccess: (res) => {
+      const { data } = res;
+      const { _id, name, email, phone, role } = data.data;
+      dispatch(setUser({ _id, name, email, phone, role }));
+      navigate("/");
+      enqueueSnackbar(data.message, { variant: "success" });
+    },
+    onError: (error) => {
+      const { res } = error;
+      console.log(res.data.message);
+      enqueueSnackbar(res.data.message, { variant: "error" });
+    },
+  });
 
   return (
     <div>
