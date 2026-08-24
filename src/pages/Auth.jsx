@@ -1,7 +1,7 @@
 import restaurant from "../assets/images/restaurant-img.jpg";
 import logo from "../assets/images/logo.png";
 import Register from "../components/auth/Register";
-import Login from "../components/auth/login";
+import Login from "../components/auth/Login";
 import { useState } from "react";
 const Auth = () => {
   const [isRegister, setIsRegister] = useState(false);
@@ -42,7 +42,7 @@ const Auth = () => {
         </h2>
 
         {/* Components */}
-        {isRegister ? <Register /> : <Login />}
+        {isRegister ? <Register setIsRegister={setIsRegister} /> : <Login />}
 
         <div className="flex justify-center mt-6">
           <p className="text-sm text-[#ababab]">
