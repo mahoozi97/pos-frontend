@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes, useLocation } from "react-router";
-import { Auth, Home, Menu, Orders, Tables } from "./pages";
+import { Auth, Dashboard, Home, Menu, Orders, Tables } from "./pages";
 import Headers from "./components/shared/Headers";
 import { useSelector } from "react-redux";
 import useLoadData from "./hooks/useLoadData";
@@ -53,6 +53,15 @@ export const App = () => {
           element={
             <ProtectedRoutes>
               <Menu />
+            </ProtectedRoutes>
+          }
+        />
+
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoutes>
+              <Dashboard />
             </ProtectedRoutes>
           }
         />

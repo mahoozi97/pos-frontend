@@ -10,7 +10,13 @@ const api = axios.create({
 });
 
 // API Endpoints
+
+// Auth
 export const signUp = (data) => api.post("/auth/register", data);
 export const login = (data) => api.post("/auth/login", data);
 export const logout = () => api.post("/auth/logout");
 export const getUserData = () => api.get("/auth");
+
+// Table
+export const addTable = (data) => api.post("/tables", data);
+export const getTables = () => api.get("/tables");
