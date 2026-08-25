@@ -22,11 +22,6 @@ const Modal = ({ setIsTableModalOpen }) => {
       enqueueSnackbar(data.message, { variant: "success" });
       handleCloseModal();
     },
-    onError: (error) => {
-      const { response } = error;
-      console.log(response);
-      enqueueSnackbar(response.data.message, { variant: "error" });
-    },
   });
 
   return (

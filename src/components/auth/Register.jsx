@@ -23,11 +23,6 @@ const Register = ({ setIsRegister }) => {
         setIsRegister(false);
       }, 1500);
     },
-    onError: (error) => {
-      const { response } = error;
-      console.log(response.data.message);
-      enqueueSnackbar(response.data.message, { variant: "error" });
-    },
   });
 
   return (

@@ -5,31 +5,30 @@ import TableCard from "../components/tables/TableCard";
 // import { tables } from "../constant";
 import { getTables } from "../https";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import FullScreenLoader from "../components/shared/FullScreenLoader";
-import { enqueueSnackbar } from "notistack";
+import Loading from "../components/shared/Loading";
+import { Error } from "../components/shared/Error";
+import EmptyState from "../components/shared/EmptyState";
 
 const Tables = () => {
-  const [status, setStatus] = useState("all");
+  const [status, setStatus] = useState("");
 
   const {
     data: tables,
     isLoading,
     isError,
-    isSuccess,
-    error,
   } = useQuery({
-    queryKey: ["table"],
-    queryFn: getTables,
+    queryKey: ["table", status],
+    queryFn: () => getTables(status),
     select: (response) => response.data.data,
     placeholderData: keepPreviousData, // Keeps old data on screen while fetching new data to avoid loading screens
   });
 
-  if (isError) {
-    const errorMessage =
-      error.response?.data?.message || error.message || "Something went wrong!";
-    console.log(errorMessage);
-    enqueueSnackbar(errorMessage, { variant: "error" });
-  }
+  // Just return a fallback UI if you want
+  if (isLoading) return <Loading />;
+  if (isError) return <Error />;
+
+  if (!tables || tables.length === 0)
+    return <EmptyState title="No Table Found!" />;
 
   return (
     <section className="bg-[#1f1f1f] h-[calc(100vh-5rem)] overflow-hidden flex flex-col">
@@ -43,14 +42,14 @@ const Tables = () => {
 
         <div className="flex items-center justify-around gap-4">
           <button
-            onClick={() => setStatus("all")}
-            className={`text-[#ababab] text-lg rounded-lg ${status === "all" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
+            onClick={() => setStatus("")}
+            className={`text-[#ababab] text-lg rounded-lg ${status === "" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
           >
             All
           </button>
           <button
-            onClick={() => setStatus("booked")}
-            className={`text-[#ababab] text-lg rounded-lg ${status === "booked" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
+            onClick={() => setStatus("Booked")}
+            className={`text-[#ababab] text-lg rounded-lg ${status === "Booked" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
           >
             Booked
           </button>

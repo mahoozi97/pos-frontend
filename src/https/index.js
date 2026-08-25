@@ -19,4 +19,4 @@ export const getUserData = () => api.get("/auth");
 
 // Table
 export const addTable = (data) => api.post("/tables", data);
-export const getTables = () => api.get("/tables");
+export const getTables = (status) => api.get("/tables", { params: { status } });

@@ -10,16 +10,8 @@ import store from "./redux/store";
 import { SnackbarProvider } from "notistack";
 
 // 2. React Query: Manages fetching API data, handling loading/error states, and caching.
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      // Keeps data fresh in the cache for 30 seconds to prevent unnecessary server requests.
-      staleTime: 30000,
-    },
-  },
-});
+import { QueryClientProvider } from "@tanstack/react-query";
+import queryClient from "./https/queryClient";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
