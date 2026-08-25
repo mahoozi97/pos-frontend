@@ -25,9 +25,9 @@ const Login = () => {
       enqueueSnackbar(data.message, { variant: "success" });
     },
     onError: (error) => {
-      const { res } = error;
-      console.log(res.data.message);
-      enqueueSnackbar(res.data.message, { variant: "error" });
+      const { response } = error;
+      console.log(response.data.message);
+      enqueueSnackbar(response.data.message, { variant: "error" });
     },
   });
 
