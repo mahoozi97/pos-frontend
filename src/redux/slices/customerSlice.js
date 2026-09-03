@@ -2,10 +2,10 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   orderId: "",
-  customerName: "",
-  customerPhone: "",
+  name: "",
+  phone: 0,
   guests: 0,
-  tableNo: "",
+  table: null,
 };
 
 const customerSlice = createSlice({
@@ -15,18 +15,18 @@ const customerSlice = createSlice({
     setCustomer: (state, action) => {
       const { name, phone, guests } = action.payload;
       state.orderId = `${Date.now()}`;
-      state.customerName = name;
-      state.customerPhone = phone;
+      state.name = name;
+      state.phone = phone;
       state.guests = guests;
     },
     removeCustomer: (state) => {
-      state.customerName = "";
-      state.customerPhone = "";
+      state.name = "";
+      state.phone = 0;
       state.guests = 0;
-      state.tableNo = "";
+      state.table = null;
     },
     updateTable: (state, action) => {
-      state.tableNo = action.payload.tableNo;
+      state.table = action.payload.table;
     },
   },
 });

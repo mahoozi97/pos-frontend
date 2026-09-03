@@ -36,7 +36,7 @@ const CartInfo = () => {
           cartData.map((item) => {
             return (
               <div
-                key={item.id}
+                key={item.name}
                 className="bg-[#1f1f1f] rounded-lg px-4 py-4 mb-2"
               >
                 <div className="flex items-center justify-between">

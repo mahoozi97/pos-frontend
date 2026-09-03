@@ -38,7 +38,7 @@ const MenuContainer = () => {
     if (itemCount === 0) return;
     const { name, price } = item;
     const newObj = {
-      id: new Date(),
+      // id: new Date(),
       name,
       pricePerQuantity: price,
       quantity: itemCount,

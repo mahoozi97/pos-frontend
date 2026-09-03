@@ -4,6 +4,8 @@ import Metrics from "../components/dashboard/Metrics";
 import RecentOrders from "../components/dashboard/RecentOrders";
 import { useState } from "react";
 import Modal from "../components/dashboard/Modal";
+import { useSelector } from "react-redux";
+import { Navigate } from "react-router";
 
 const buttons = [
   { label: "Add Table", icon: <MdTableBar />, action: "table" },
@@ -14,12 +16,14 @@ const buttons = [
 const tabs = ["Metrics", "Orders", "Payment"];
 
 const Dashboard = () => {
+  const userData = useSelector((state) => state.user);
   const [isTableModalOpen, setIsTableModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("Metrics");
 
   const handleOpenModal = (action) => {
     if (action === "table") setIsTableModalOpen(true);
   };
+
   return (
     <div className="bg-[#1f1f1f]">
       <div className="container mx-auto flex items-center justify-between py-14 px-6 md:px-4">

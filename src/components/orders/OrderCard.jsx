@@ -1,38 +1,85 @@
-import { FaCheckDouble, FaCircle } from "react-icons/fa";
+import { FaCheckDouble, FaCircle, FaClock, FaUtensils } from "react-icons/fa";
+import { formatDate, formatDateTime, getAvatarName } from "../../utils";
 
-const OrderCard = () => {
+const statusConfig = {
+  Pending: {
+    textColor: "text-yellow-500",
+    bgColor: "bg-[#4a3f2e]",
+    icon: <FaClock className="inline mr-2" />,
+    dotColor: "text-yellow-500",
+    subtext: "Waiting to be prepared",
+  },
+  "In Progress": {
+    textColor: "text-orange-400",
+    bgColor: "bg-[#4a3a2e]",
+    icon: <FaUtensils className="inline mr-2" />,
+    dotColor: "text-orange-400",
+    subtext: "Being prepared",
+  },
+  Ready: {
+    textColor: "text-blue-400",
+    bgColor: "bg-[#2e3f4a]",
+    icon: <FaCircle className="inline mr-2" />,
+    dotColor: "text-blue-400",
+    subtext: "Ready to serve",
+  },
+  Complete: {
+    textColor: "text-green-600",
+    bgColor: "bg-[#2e4a40]",
+    icon: <FaCheckDouble className="inline mr-2" />,
+    dotColor: "text-green-600",
+    subtext: "Order completed",
+  },
+};
+
+const OrderCard = ({
+  name,
+  status,
+  tableNo,
+  itemCount,
+  totalAmount,
+  dateTime,
+}) => {
+  const config = statusConfig[status] || statusConfig.Pending;
   return (
     <div className="w-125 bg-[#262626] p-4 rounded-lg mb-4">
       <div className="flex items-center gap-5">
         <button className="bg-[#f6b100] p-3 text-xl font-bold rounded-lg">
-          AM
+          {getAvatarName(name)}
         </button>
         <div className="flex items-center justify-between w-full">
           <div className="flex flex-col items-start gap-1">
             <h1 className="text-[#f5f5f5] text-lg font-semibold tracking-wide">
-              Ali
+              {name}
             </h1>
-            <p className="text-[#ababab] text-sm">#101/ Dine in</p>
+            <p className="text-[#ababab] text-sm">
+              #{tableNo} / {tableNo ? "Dine in" : "Takeaway"}
+            </p>
           </div>
 
           <div className="flex flex-col items-end gap-2">
-            <p className="text-green-600 bg-[#2e4a40] px-2 py-1 rounded-lg">
-              <FaCheckDouble className="inline mr-2" /> Ready
+            <p
+              className={`${config.textColor} ${config.bgColor} px-2 py-1 rounded-lg`}
+            >
+              {config.icon} {status}
             </p>
             <p className="text-[#ababab] text-sm">
-              <FaCircle className="inline mr-2 text-green-600" /> Ready to serve
+              <FaCircle className={`inline mr-2 ${config.dotColor}`} />{" "}
+              {config.subtext}
             </p>
           </div>
         </div>
       </div>
       <div className="flex justify-between items-center mt-4 text-[#ababab]">
-        <p>January 18, 2025 08:32 PM</p>
-        <p>8 Items</p>
+        <p>{formatDateTime(dateTime)}</p>
+        <p>
+          {itemCount} {itemCount <= 1 ? "item" : "items"}
+        </p>
       </div>
       <hr className="w-full mt-4 text-[#ababab]" />
       <div className="flex items-center justify-between mt-4">
         <h1 className="text-[#f5f5f5] text-lg font-semibold">Total</h1>
-      <p className="text-[#f5f5f5] text-lg font-semibold">BD 250.000</p>
+        <p className="text-[#f5f5f5] text-lg font-semibold">BD {totalAmount}</p>
       </div>
     </div>
   );

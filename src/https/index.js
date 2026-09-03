@@ -20,3 +20,14 @@ export const getUserData = () => api.get("/auth");
 // Table
 export const addTable = (data) => api.post("/tables", data);
 export const getTables = (status) => api.get("/tables", { params: { status } });
+export const updateTable = ({ tableId, ...tableData }) =>
+  api.put(`/tables/${tableId}`, tableData);
+
+// payment
+export const createOrder = (data) => api.post("/payment/create-order", data);
+export const verifyPayment = (data) =>
+  api.post("/payment/verify-payment", data);
+
+// order
+export const addOrder = (data) => api.post("/orders", data);
+export const getOrders = (status) => api.get("/orders", { params: { status } });
