@@ -70,17 +70,7 @@ const Orders = () => {
         {!orders || orders.length === 0 ? (
           <EmptyState title="No Order Found!" />
         ) : (
-          orders.map((order) => (
-            <OrderCard
-              key={order._id}
-              name={order.customerDetails.name}
-              status={order.orderStatus}
-              tableNo={order.table.tableNo}
-              itemCount={order.items.length}
-              totalAmount={order.bills.totalWithTax}
-              dateTime={order.createdAt}
-            />
-          ))
+          orders.map((order) => <OrderCard key={order._id} order={order} />)
         )}
       </div>
 
