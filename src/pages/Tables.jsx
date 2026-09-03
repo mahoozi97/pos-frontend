@@ -8,6 +8,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import Loading from "../components/shared/Loading";
 import { Error } from "../components/shared/Error";
 import EmptyState from "../components/shared/EmptyState";
+import { div } from "framer-motion/client";
 
 const Tables = () => {
   const [status, setStatus] = useState("");
@@ -17,7 +18,7 @@ const Tables = () => {
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ["table", status],
+    queryKey: ["tables", status],
     queryFn: () => getTables(status),
     select: (response) => response.data.data,
     placeholderData: keepPreviousData, // Keeps old data on screen while fetching new data to avoid loading screens
@@ -27,8 +28,8 @@ const Tables = () => {
   if (isLoading) return <Loading />;
   if (isError) return <Error />;
 
-  if (!tables || tables.length === 0)
-    return <EmptyState title="No Table Found!" />;
+  // if (!tables || tables.length === 0)
+  //   return <EmptyState title="No Table Found!" />;
 
   return (
     <section className="bg-[#1f1f1f] h-[calc(100vh-5rem)] overflow-hidden flex flex-col">
@@ -56,18 +57,20 @@ const Tables = () => {
         </div>
       </div>
       <div className="flex-1 min-h-0 flex flex-wrap content-start items-start gap-6 justify-center px-14 py-4 pb-28 overflow-y-scroll scrollbar-none">
-        {tables?.map((table) => {
-          return (
+        {!tables || tables.length === 0 ? (
+          <EmptyState title="No Table Found!" />
+        ) : (
+          tables.map((table) => (
             <TableCard
               id={table._id}
               key={table._id}
               tableNo={table.tableNo}
               status={table.status}
-              initials={table?.currentOrder?.customerDetails.name}
+              initials={table?.currentOrder?.customerDetails?.name}
               seats={table.seats}
             />
-          );
-        })}
+          ))
+        )}
       </div>
 
       <BottomNav />

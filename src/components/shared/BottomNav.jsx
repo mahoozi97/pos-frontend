@@ -6,7 +6,9 @@ import { MdOutlineReorder, MdTableBar } from "react-icons/md";
 import { useLocation, useNavigate } from "react-router";
 import Modal from "./Modal";
 import { useDispatch } from "react-redux";
-import { setCustomer } from "../../redux/slices/customerSlice";
+import { removeCustomer, setCustomer } from "../../redux/slices/customerSlice";
+import { enqueueSnackbar } from "notistack";
+import { removeAllItems } from "../../redux/slices/cartSlice";
 
 const BottomNav = () => {
   const navigate = useNavigate();
@@ -18,7 +20,11 @@ const BottomNav = () => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
 
-  const openModal = () => setIsModalOpen(true);
+  const openModal = () => {
+    dispatch(removeCustomer());
+    dispatch(removeAllItems());
+    setIsModalOpen(true);
+  };
   const closeModal = () => setIsModalOpen(false);
 
   const increment = () => {
@@ -30,6 +36,10 @@ const BottomNav = () => {
   const isActive = (path) => location.pathname === path;
 
   const handleCreateOrder = () => {
+    if (phone.length !== 8) {
+      enqueueSnackbar("Enter a valid phone number!", { variant: "warning" });
+      return;
+    }
     // send customer data to store
     dispatch(
       setCustomer({
@@ -100,7 +110,7 @@ const BottomNav = () => {
               onChange={(e) => setPhone(e.target.value)}
               type="number"
               name=""
-              placeholder="+973 33445566"
+              placeholder="33445566"
               id=""
               className="bg-transparent flex-1 text-white focus:outline-none"
             />

@@ -1,10 +1,19 @@
 import { Navigate, Route, Routes, useLocation } from "react-router";
-import { Auth, Dashboard, Home, Menu, Orders, Tables } from "./pages";
+import {
+  Auth,
+  Dashboard,
+  Home,
+  Menu,
+  Orders,
+  PaymentStatus,
+  Tables,
+} from "./pages";
 import Headers from "./components/shared/Headers";
 import { useSelector } from "react-redux";
 import useLoadData from "./hooks/useLoadData";
 import FullScreenLoader from "./components/shared/FullScreenLoader";
 import ProtectedRoutes from "./components/shared/ProtectedRoute";
+import AdminRoute from "./components/shared/AdminRoute";
 
 export const App = () => {
   const location = useLocation();
@@ -61,7 +70,18 @@ export const App = () => {
           path="/dashboard"
           element={
             <ProtectedRoutes>
-              <Dashboard />
+              <AdminRoute>
+                <Dashboard />
+              </AdminRoute>
+            </ProtectedRoutes>
+          }
+        />
+
+        <Route
+          path="/payment-status"
+          element={
+            <ProtectedRoutes>
+              <PaymentStatus />
             </ProtectedRoutes>
           }
         />

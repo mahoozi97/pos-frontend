@@ -7,7 +7,7 @@ export const EmptyState = ({
   actionButton 
 }) => {
   return (
-    <section className="bg-[#1f1f1f] h-[calc(100vh-5rem)] overflow-hidden flex flex-col items-center justify-center space-y-4 text-center px-4">
+    <section className="bg-[#1f1f1f] overflow-hidden flex flex-col items-center justify-center space-y-4 text-center px-4 mt-20">
       {/* Custom or Default Icon (Inbox/Folder style) */}
       {icon ? (
         icon

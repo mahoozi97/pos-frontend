@@ -2,9 +2,33 @@ import { useState } from "react";
 import OrderCard from "../components/orders/OrderCard";
 import BackButton from "../components/shared/BackButton";
 import BottomNav from "../components/shared/BottomNav";
+import { getOrders } from "../https";
+import Loading from "../components/shared/Loading";
+import { Error } from "../components/shared/Error";
+import EmptyState from "../components/shared/EmptyState";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 const Orders = () => {
-  const [status, setStatus] = useState("all");
+  const [status, setStatus] = useState("");
+
+  const {
+    data: orders,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["orders", status],
+    queryFn: () => getOrders(status),
+    select: (response) => response.data.data,
+    placeholderData: keepPreviousData, // Keeps old data on screen while fetching new data to avoid loading screens
+  });
+
+  // Just return a fallback UI if you want
+  if (isLoading) return <Loading />;
+  if (isError) return <Error />;
+
+  // if (!orders || orders.length === 0)
+  //   return <EmptyState title="No Order Found!" />;
+
   return (
     <section className="bg-[#1f1f1f] h-[calc(100vh-5rem)] overflow-hidden flex flex-col">
       <div className="flex items-center justify-between px-10 py-4 shrink-0">
@@ -16,26 +40,26 @@ const Orders = () => {
         </div>
         <div className="flex items-center justify-around gap-4">
           <button
-            onClick={() => setStatus("all")}
-            className={`text-[#ababab] text-lg rounded-lg ${status === "all" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
+            onClick={() => setStatus("")}
+            className={`text-[#ababab] text-lg rounded-lg ${status === "" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
           >
             All
           </button>
           <button
-            onClick={() => setStatus("progress")}
-            className={`text-[#ababab] text-lg rounded-lg ${status === "progress" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
+            onClick={() => setStatus("In Progress")}
+            className={`text-[#ababab] text-lg rounded-lg ${status === "In Progress" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
           >
             In Progress
           </button>
           <button
-            onClick={() => setStatus("ready")}
-            className={`text-[#ababab] text-lg rounded-lg ${status === "ready" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
+            onClick={() => setStatus("Ready")}
+            className={`text-[#ababab] text-lg rounded-lg ${status === "Ready" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
           >
             Ready
           </button>
           <button
-            onClick={() => setStatus("completed")}
-            className={`text-[#ababab] text-lg rounded-lg ${status === "completed" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
+            onClick={() => setStatus("Completed")}
+            className={`text-[#ababab] text-lg rounded-lg ${status === "Completed" && "bg-[#383838]"} px-5 py-2 font-semibold cursor-pointer`}
           >
             Completed
           </button>
@@ -43,11 +67,11 @@ const Orders = () => {
       </div>
 
       <div className="flex-1 min-h-0 flex flex-wrap content-start items-start gap-6 justify-center px-14 py-4 pb-28 overflow-y-scroll scrollbar-none">
-        <OrderCard />
-        <OrderCard />
-        <OrderCard />
-        <OrderCard />
-        <OrderCard />
+        {!orders || orders.length === 0 ? (
+          <EmptyState title="No Order Found!" />
+        ) : (
+          orders.map((order) => <OrderCard key={order._id} order={order} />)
+        )}
       </div>
 
       <BottomNav />

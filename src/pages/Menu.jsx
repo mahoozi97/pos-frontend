@@ -27,10 +27,10 @@ const Menu = () => {
               <MdRestaurantMenu className="text-[#f5f5f5] text-4xl" />
               <div className="hidden sm:flex flex-col items-start">
                 <h1 className="text-md text-[#f5f5f5] font-semibold">
-                  {customerData.customerName || "Customer Name"}
+                  {customerData.name || "Customer Name"}
                 </h1>
                 <p className="text-xs text-[#ababab] font-medium">
-                  {customerData.tableNo || "N/A"}
+                  Table No.: {customerData.table?.tableNo || "N/A"}
                 </p>
               </div>
             </div>
@@ -40,7 +40,7 @@ const Menu = () => {
         <MenuContainer />
       </div>
       {/* Right Div */}
-      <div className="flex-1 bg-[#1a1a1a] mt-4 mr-3 h-205 rounded-lg pt-2 mb-50">
+      <div className="flex-1 bg-[#1a1a1a] mt-4 mr-3 h-210 rounded-lg pt-2 mb-50">
         {/* Customer Info */}
         <CustomerInfo />
         <hr className="border-[#2a2a2a] border-t-2" />

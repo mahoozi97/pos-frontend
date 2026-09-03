@@ -4,6 +4,8 @@ import Metrics from "../components/dashboard/Metrics";
 import RecentOrders from "../components/dashboard/RecentOrders";
 import { useState } from "react";
 import Modal from "../components/dashboard/Modal";
+import { useSelector } from "react-redux";
+import { Navigate } from "react-router";
 
 const buttons = [
   { label: "Add Table", icon: <MdTableBar />, action: "table" },
@@ -14,12 +16,14 @@ const buttons = [
 const tabs = ["Metrics", "Orders", "Payment"];
 
 const Dashboard = () => {
+  const userData = useSelector((state) => state.user);
   const [isTableModalOpen, setIsTableModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("Metrics");
 
   const handleOpenModal = (action) => {
     if (action === "table") setIsTableModalOpen(true);
   };
+
   return (
     <div className="bg-[#1f1f1f]">
       <div className="container mx-auto flex items-center justify-between py-14 px-6 md:px-4">
@@ -27,6 +31,7 @@ const Dashboard = () => {
           {buttons.map(({ label, icon, action }) => {
             return (
               <button
+                key={label}
                 onClick={() => handleOpenModal(action)}
                 className="bg-[#1a1a1a] hover:bg-[#262626] px-8 py-3 rounded-lg text-[#f5f5f5] font-semibold text-md flex items-center gap-3"
               >
@@ -40,6 +45,7 @@ const Dashboard = () => {
           {tabs.map((tab) => {
             return (
               <button
+                key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`${activeTab === tab ? "bg-[#f6b100]" : "bg-[#1a1a1a] hover:bg-[#262626]"}  px-8 py-3 rounded-lg text-[#f5f5f5] font-semibold text-md flex items-center gap-3`}
               >
