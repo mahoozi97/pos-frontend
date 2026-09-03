@@ -18,7 +18,7 @@ const Tables = () => {
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ["table", status],
+    queryKey: ["tables", status],
     queryFn: () => getTables(status),
     select: (response) => response.data.data,
     placeholderData: keepPreviousData, // Keeps old data on screen while fetching new data to avoid loading screens

@@ -16,7 +16,7 @@ const Orders = () => {
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ["order", status],
+    queryKey: ["orders", status],
     queryFn: () => getOrders(status),
     select: (response) => response.data.data,
     placeholderData: keepPreviousData, // Keeps old data on screen while fetching new data to avoid loading screens
