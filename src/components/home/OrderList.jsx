@@ -20,7 +20,7 @@ const OrderList = ({ order }) => {
       </div>
 
       <h1 className="text-[#f6b100] font-semibold border border-[#f6b100] rounded-lg p-1 w-27.5 text-center whitespace-nowrap">
-        Table No: {order.table.tableNo}
+        Table No: {order.table?.tableNo}
       </h1>
 
       <div className="flex flex-col items-end gap-2 w-32.5">
