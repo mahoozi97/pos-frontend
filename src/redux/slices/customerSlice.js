@@ -20,6 +20,7 @@ const customerSlice = createSlice({
       state.guests = guests;
     },
     removeCustomer: (state) => {
+      state.orderId = "",
       state.name = "";
       state.phone = 0;
       state.guests = 0;

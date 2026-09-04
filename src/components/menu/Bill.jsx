@@ -1,11 +1,15 @@
 import { useDispatch, useSelector } from "react-redux";
-import { getTotalPrice } from "../../redux/slices/cartSlice";
+import { getTotalPrice, removeAllItems } from "../../redux/slices/cartSlice";
+import { removeCustomer } from "../../redux/slices/customerSlice";
 import { addOrder, createOrder, updateTable } from "../../https";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { enqueueSnackbar } from "notistack";
+import { useNavigate } from "react-router";
+import Invoice from "../invoice/invoice";
 
 const Bill = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const cartData = useSelector((state) => state.cart);
   const customerData = useSelector((state) => state.customer);
@@ -14,16 +18,51 @@ const Bill = () => {
   const tax = (totalPrice * taxRate) / 100;
   const totalPriceWithTax = totalPrice + tax;
 
+  const [showInvoice, setShowInvoice] = useState(false);
+  const [orderInfo, setOrderInfo] = useState();
+
   const [paymentMethod, setPaymentMethod] = useState("");
 
   const checkoutMutation = useMutation({
-    mutationFn: (reqData) => createOrder(reqData),
+    mutationFn: (data) => createOrder(data),
     onSuccess: (res) => {
       const { data } = res;
       if (data.payment_url) {
         // Redirect user to Tap's hosted checkout page
         window.location.href = data.payment_url;
       }
+    },
+  });
+
+  const tableUpdateMutation = useMutation({
+    mutationFn: (data) => updateTable(data),
+    onSuccess: (res) => {
+      const { data } = res;
+      enqueueSnackbar(data.message, { variant: "success" });
+    },
+  });
+
+  const addOrderMutation = useMutation({
+    mutationFn: (data) => addOrder(data),
+    onSuccess: (res) => {
+      const { data } = res.data;
+
+      // Update Table
+      const tableData = {
+        status: "Booked",
+        orderId: data._id,
+        tableId: data.table,
+      };
+
+      setTimeout(() => {
+        tableUpdateMutation.mutate(tableData);
+      }, 1500);
+
+      enqueueSnackbar("Order Placed!", { variant: "success" });
+      dispatch(removeAllItems());
+      dispatch(removeCustomer());
+      setShowInvoice(true);
+      // navigate("/payment-status");
     },
   });
 
@@ -40,14 +79,12 @@ const Bill = () => {
       return;
     }
 
-    const orderData = {
+    let orderData = {
       customerDetails: {
         name: customerData.name,
         phone: customerData.phone,
         guests: customerData.guests,
       },
-      orderStatus: "PENDING",
-      paymentStatus: "PENDING",
       bills: {
         total: totalPrice,
         tax: tax,
@@ -57,12 +94,25 @@ const Bill = () => {
       table: customerData.table?.tableId,
     };
 
-    checkoutMutation.mutate({
-      amount: parseFloat(totalPriceWithTax.toFixed(3)), // BHD format
-      name: customerData.name,
-      phoneNo: customerData.phone,
-      orderData,
-    });
+    if (paymentMethod === "Online") {
+      orderData.orderStatus = "PENDING";
+      orderData.paymentStatus = "PENDING";
+
+      checkoutMutation.mutate({
+        amount: parseFloat(totalPriceWithTax.toFixed(3)), // BHD format
+        name: customerData.name,
+        phoneNo: customerData.phone,
+        orderData,
+      });
+    } else {
+      orderData.orderDate = Date.now(); // for frontend orderId
+      orderData.orderStatus = "In Progress";
+      orderData.paymentStatus = "PAID";
+      orderData.paymentMethod = paymentMethod;
+
+      setOrderInfo(orderData);
+      addOrderMutation.mutate({ orderData });
+    }
   };
 
   return (
@@ -119,16 +169,11 @@ const Bill = () => {
             ? "Processing..." // يظهر أثناء تحميل التحويل للباك اند
             : `Place Order`}
         </button>
-
-        {/* {paymentPopup && (
-          <PaymentPopup
-            amount={totalPriceWithTax}
-            firstName={"Ali"}
-            email={"mahoozi97@icloud.com"}
-            phoneNumber={"38870017"}
-          />
-        )} */}
       </div>
+
+      {showInvoice && (
+        <Invoice orderInfo={orderInfo} setShowInvoice={setShowInvoice} />
+      )}
     </>
   );
 };

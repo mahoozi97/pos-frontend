@@ -43,7 +43,7 @@ const RecentOrders = () => {
   }
 
   return (
-    <div className="container mx-auto bg-[#262626] p-4 rounded-lg min-h-[500px]">
+    <div className="container mx-auto bg-[#262626] p-4 rounded-lg min-h-125">
       <h2 className="text-[#f5f5f5] text-xl font-semibold mb-4">
         Recent Orders
       </h2>
