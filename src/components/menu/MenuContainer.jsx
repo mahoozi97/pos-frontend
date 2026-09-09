@@ -1,12 +1,16 @@
 import { GrRadialSelected } from "react-icons/gr";
-import { menus } from "../../constant";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaShoppingCart } from "react-icons/fa";
 import { addItems } from "../../redux/slices/cartSlice";
 import { useDispatch } from "react-redux";
+import { formatCurrency } from "../../utils";
+import { getCategories, getItemsByCategory } from "../../https";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import Loading from "../shared/Loading";
+import { Error } from "../shared/Error";
 
 const MenuContainer = () => {
-  const [selected, setSelected] = useState(menus[0]);
+  const [selected, setSelected] = useState("");
   const [itemCount, setItemCount] = useState(0);
   const [itemId, setItemId] = useState();
 
@@ -34,11 +38,11 @@ const MenuContainer = () => {
   };
 
   const handleAddToCart = (item) => {
-    if (item.id !== itemId) return;
+    if (item._id !== itemId) return;
     if (itemCount === 0) return;
-    const { name, price } = item;
+    const { _id, name, price } = item;
     const newObj = {
-      // id: new Date(),
+      _id: _id,
       name,
       pricePerQuantity: price,
       quantity: itemCount,
@@ -49,32 +53,67 @@ const MenuContainer = () => {
     setItemCount(0);
   };
 
+  const {
+    data: categories,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["categories"],
+    queryFn: () => getCategories(),
+    select: (response) => response.data.data,
+    placeholderData: keepPreviousData,
+  });
+
+  const {
+    data: items,
+    isLoading: isItemsLoading,
+    isError: isItemError,
+  } = useQuery({
+    queryKey: ["items", selected?._id],
+    queryFn: () => getItemsByCategory(selected._id),
+    select: (response) => response.data.data,
+    placeholderData: keepPreviousData,
+    enabled: !!selected?._id, // enable when selected exist and have an _id
+  });
+
+  useEffect(() => {
+    if (categories?.length && !selected) {
+      setSelected(categories[0]);
+    }
+  }, [categories]);
+
+  if (isLoading || isItemsLoading) {
+    return <Loading />;
+  }
+
+  if (isError || isItemError) {
+    return <Error />;
+  }
+
   return (
     <>
       <div className="grid grid-cols-4 gap-4 px-10 py-4 w-full">
-        {menus.map((menu) => {
+        {categories?.map((category) => {
           return (
             <div
-              key={menu.id}
-              className="flex flex-col items-center justify-between p-4 rounded-lg h-25 cursor-pointer"
-              style={{ backgroundColor: menu.bgColor }}
+              key={category._id}
+              className="flex flex-col items-center justify-between p-4 rounded-lg h-25 cursor-pointer bg-gray-500"
+              // style={{ backgroundColor: category.bgColor }}
               onClick={() => {
-                setSelected(menu);
+                setSelected(category);
                 setItemId(0);
                 setItemCount(0);
               }}
             >
               <div className="flex items-center justify-between w-full">
-                <h1 className="text-[#f5f5f5] text-lg font-semibold">
-                  {menu.icon} {menu.name}
+                <h1 className="text-[#f5f5f5] text-[16px] font-semibold">
+                  {category.name}
                 </h1>
-                {selected.id === menu.id && (
+                {selected._id === category._id && (
                   <GrRadialSelected className="text-white" size={20} />
                 )}
               </div>
-              <p className="text-[#ababab] text-sm font-semibold">
-                {menu.items.length} Items
-              </p>
+              <p className="text-[#ababab] text-sm font-semibold"></p>
             </div>
           );
         })}
@@ -83,16 +122,14 @@ const MenuContainer = () => {
       <hr className="border-[#2a2a2a] border-t-2 mt-4" />
 
       <div className="grid grid-cols-4 gap-4 px-10 py-4 w-full mb-20">
-        {selected?.items.map((item) => {
+        {items?.map((item) => {
           return (
             <div
-              key={item.id}
-              className="flex flex-col items-start justify-between p-4 rounded-lg h-30 cursor-pointer bg-[#1a1a1a] hover:bg-[#2a2a2a]"
+              key={item._id}
+              className="flex flex-col items-start justify-between p-4 rounded-lg h-auto cursor-pointer bg-[#1a1a1a] hover:bg-[#2a2a2a]"
             >
               <div className="flex items-center justify-between w-full mb-2">
-                <h1 className="text-[#f5f5f5] text-md font-semibold">
-                  {item.name}
-                </h1>
+                <h1 className="text-[#f5f5f5] font-semibold">{item.name}</h1>
                 <button
                   onClick={() => handleAddToCart(item)}
                   className="bg-[#2e4a40] text-[#02ca3a] p-2 rounded-lg"
@@ -101,21 +138,21 @@ const MenuContainer = () => {
                 </button>
               </div>
               <div className="flex items-center justify-between w-full">
-                <p className="text-[#f5f5f5] text-lg font-bold">
-                  BD {item.price}
+                <p className="text-[#f5f5f5] text-[15px] font-bold">
+                  BD {formatCurrency(item.price)}
                 </p>
                 <div className="flex items-center justify-between bg-[#1f1f1f] px-4 py-3 rounded-lg gap-3">
                   <button
-                    onClick={() => decrement(item.id)}
+                    onClick={() => decrement(item._id)}
                     className="text-yellow-500 text-xl"
                   >
                     &minus;
                   </button>
                   <span className="text-white">
-                    {item.id === itemId ? itemCount : "0"}
+                    {item._id === itemId ? itemCount : "0"}
                   </span>
                   <button
-                    onClick={() => increment(item.id)}
+                    onClick={() => increment(item._id)}
                     className="text-yellow-500 text-xl"
                   >
                     &#43;

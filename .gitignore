@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 .env
 pos_system_constant.ts
+
+link.txt

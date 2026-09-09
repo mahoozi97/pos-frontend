@@ -3,6 +3,7 @@ import { RiDeleteBin2Fill } from "react-icons/ri";
 import { useDispatch, useSelector } from "react-redux";
 import { removeItem } from "../../redux/slices/cartSlice";
 import { useEffect, useRef } from "react";
+import { formatCurrency } from "../../utils";
 
 const CartInfo = () => {
   const cartData = useSelector((state) => state.cart);
@@ -27,13 +28,16 @@ const CartInfo = () => {
       <h1 className="text-lg text-[#e4e4e4] font-semibold tracking-wide">
         Order Details
       </h1>
-      <div className="mt-4 overflow-y-scroll scrollbar-none h-95" ref={scrollRef}>
+      <div
+        className="mt-4 overflow-y-scroll scrollbar-none h-95"
+        ref={scrollRef}
+      >
         {cartData.length === 0 ? (
           <p className="text-[#ababab] text-sm flex justify-center items-center h-95">
             Your cart is empty. Start Adding items!{" "}
           </p>
         ) : (
-          cartData.map((item) => {
+          cartData?.map((item) => {
             return (
               <div
                 key={item.name}
@@ -60,7 +64,7 @@ const CartInfo = () => {
                     />
                   </div>
                   <p className="text-[#f5f5f5] text-md font-bold">
-                    BD {item.price}
+                    BD {formatCurrency(item.price)}
                   </p>
                 </div>
               </div>

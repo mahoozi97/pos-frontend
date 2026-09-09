@@ -96,37 +96,37 @@ export const startersItem = [
     {
       id: 1,
       name: "Paneer Tikka",
-      price: 250,
+      price: 250.330,
       category: "Vegetarian"
     },
     {
       id: 2,
       name: "Chicken Tikka",
-      price: 300,
+      price: 300.330,
       category: "Non-Vegetarian"
     },
     {
       id: 3,
       name: "Tandoori Chicken",
-      price: 350,
+      price: 350.300,
       category: "Non-Vegetarian"
     },
     {
       id: 4,
       name: "Samosa",
-      price: 100,
+      price: 100.300,
       category: "Vegetarian"
     },
     {
       id: 5,
       name: "Aloo Tikki",
-      price: 120,
+      price: 120.330,
       category: "Vegetarian"
     },
     {
       id: 6,
       name: "Hara Bhara Kebab",
-      price: 220,
+      price: 220.333,
       category: "Vegetarian"
     }
   ];

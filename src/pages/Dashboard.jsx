@@ -3,25 +3,33 @@ import { MdCategory, MdTableBar } from "react-icons/md";
 import Metrics from "../components/dashboard/Metrics";
 import RecentOrders from "../components/dashboard/RecentOrders";
 import { useState } from "react";
-import Modal from "../components/dashboard/Modal";
-import { useSelector } from "react-redux";
-import { Navigate } from "react-router";
+import AddTableModal from "../components/dashboard/AddTableModal";
+import AddCategoryModal from "../components/dashboard/AddCategoryModal";
+import AddItemModal from "../components/dashboard/AddItemModal";
+import RecentPayments from "../components/dashboard/RecentPayments";
+import MenuManager from "../components/dashboard/MenuManager";
 
 const buttons = [
   { label: "Add Table", icon: <MdTableBar />, action: "table" },
   { label: "Add Category", icon: <MdCategory />, action: "category" },
-  { label: "Add Dishes", icon: <BiSolidDish />, action: "dishes" },
+  { label: "Add Item", icon: <BiSolidDish />, action: "item" },
 ];
 
-const tabs = ["Metrics", "Orders", "Payment"];
+const tabs = ["Metrics", "Orders", "Payment", "Items"];
 
 const Dashboard = () => {
-  const userData = useSelector((state) => state.user);
   const [isTableModalOpen, setIsTableModalOpen] = useState(false);
+  const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
+  const [isItemModalOpen, setIsItemModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("Metrics");
+
+  const [itemdata, setItemData] = useState(null); // for editing
+  const [categoryData, setCategoryData] = useState(null); // for editing
 
   const handleOpenModal = (action) => {
     if (action === "table") setIsTableModalOpen(true);
+    if (action === "category") setIsCategoryModalOpen(true);
+    if (action === "item") setIsItemModalOpen(true);
   };
 
   return (
@@ -57,8 +65,29 @@ const Dashboard = () => {
       </div>
       {activeTab === "Metrics" && <Metrics />}
       {activeTab === "Orders" && <RecentOrders />}
+      {activeTab === "Payment" && <RecentPayments />}
+      {activeTab === "Items" && (
+        <MenuManager
+          setIsItemModalOpen={setIsItemModalOpen}
+          setItemData={setItemData}
+          setIsCategoryModalOpen={setIsCategoryModalOpen}
+          setCategoryData={setCategoryData}
+        />
+      )}
 
-      {isTableModalOpen && <Modal setIsTableModalOpen={setIsTableModalOpen} />}
+      {isTableModalOpen && (
+        <AddTableModal setIsTableModalOpen={setIsTableModalOpen} />
+      )}
+      {isCategoryModalOpen && (
+        <AddCategoryModal setIsCategoryModalOpen={setIsCategoryModalOpen} categoryData={categoryData} setCategoryData={setCategoryData} />
+      )}
+      {isItemModalOpen && (
+        <AddItemModal
+          setIsItemModalOpen={setIsItemModalOpen}
+          itemData={itemdata}
+          setItemData={setItemData}
+        />
+      )}
     </div>
   );
 };

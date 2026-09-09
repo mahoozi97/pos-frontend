@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const initialState = [];
+const initialState = JSON.parse(localStorage.getItem("saved_cart")) || [];
 
 const cartSlice = createSlice({
   name: "cart",
