@@ -2,10 +2,16 @@ import { FaCircle } from "react-icons/fa";
 import { formatDateTime, getAvatarName } from "../../utils";
 import { statusConfig } from "../../utils/orderStatusConfig.jsx";
 
-const OrderCard = ({ order }) => {
+const OrderCard = ({ order, setOrderInfo, setShowInvoice }) => {
   const config = statusConfig[order.orderStatus] || statusConfig.Pending;
   return (
-    <div className="w-125 bg-[#262626] p-4 rounded-lg mb-4">
+    <div
+      className="w-125 bg-[#262626] p-4 rounded-lg mb-4 cursor-pointer"
+      onClick={() => {
+        setOrderInfo(order);
+        setShowInvoice(true);
+      }}
+    >
       <div className="flex items-center gap-5">
         <button className="bg-[#f6b100] p-3 text-xl font-bold rounded-lg">
           {getAvatarName(order.customerDetails.name)}

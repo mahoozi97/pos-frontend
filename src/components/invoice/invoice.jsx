@@ -1,10 +1,11 @@
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import { FaCheck, FaXmark } from "react-icons/fa6";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { formatCurrency } from "../../utils";
 
 const Invoice = ({ orderInfo, status = "success", setShowInvoice }) => {
+  const location = useLocation();
   const navigate = useNavigate();
   const invoiceRef = useRef(null);
   const isSuccess = status === "success" && orderInfo;
@@ -178,7 +179,9 @@ const Invoice = ({ orderInfo, status = "success", setShowInvoice }) => {
           <button
             onClick={() => {
               setShowInvoice?.(false);
-              navigate("/");
+              if (location.pathname === "/menu") {
+                navigate("/");
+              }
             }}
             className={`text-red-500 hover:underline text-xs px-4 py-2 rounded-lg ${
               !isSuccess ? "ml-auto" : ""

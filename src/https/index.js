@@ -32,6 +32,7 @@ export const verifyPayment = (data) =>
 // order
 export const addOrder = (data) => api.post("/orders", data);
 export const getOrders = (status) => api.get("/orders", { params: { status } });
+export const getOrderById = (orderId) => api.get(`/orders/${orderId}`);
 export const updateOrderStatus = ({ orderId, orderStatus }) =>
   api.put(`/orders/${orderId}`, { orderStatus });
 

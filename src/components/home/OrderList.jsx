@@ -1,11 +1,16 @@
 import { getAvatarName } from "../../utils";
 import { statusConfig } from "../../utils/orderStatusConfig.jsx";
 
-
-const OrderList = ({ order }) => {
+const OrderList = ({ order, setOrderInfo, setShowInvoice }) => {
   const config = statusConfig[order.orderStatus] || statusConfig.Pending;
   return (
-    <div className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-5 mb-3">
+    <div
+      className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-5 mb-3 cursor-pointer"
+      onClick={() => {
+        setOrderInfo(order);
+        setShowInvoice(true);
+      }}
+    >
       <button className="bg-[#f6b100] p-3 text-xl font-bold rounded-lg shrink-0">
         {getAvatarName(order.customerDetails.name)}
       </button>
