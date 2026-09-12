@@ -5,7 +5,7 @@ import { IoMdClose } from "react-icons/io";
 import { addTable } from "../../https";
 import { enqueueSnackbar } from "notistack";
 
-const Modal = ({ setIsTableModalOpen }) => {
+const AddTableModal = ({ setIsTableModalOpen }) => {
   const { register, handleSubmit } = useForm();
   const handleCloseModal = () => {
     setIsTableModalOpen(false);
@@ -81,4 +81,4 @@ const Modal = ({ setIsTableModalOpen }) => {
   );
 };
 
-export default Modal;
+export default AddTableModal;

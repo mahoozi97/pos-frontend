@@ -9,10 +9,9 @@ const PaymentStatus = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const [message, setMessage] = useState("Verifying payment status...");
   const [orderInfo, setOrderInfo] = useState(null);
   const [status, setStatus] = useState(null); // "success" | "failed" | null
-  const [showInvoice, setShowInvoice] = useState(false);
+  const [invalidLink, setInvalidLink] = useState(false);
 
   const hasFired = useRef(false);
   const tapId = searchParams.get("tap_id");
@@ -21,26 +20,27 @@ const PaymentStatus = () => {
     mutationFn: verifyPayment,
     onSuccess: (res) => {
       const { data } = res;
-      setMessage(data.message);
+      enqueueSnackbar(data.message, { variant: "success" });
       setOrderInfo(data.data);
       setStatus("success");
-      setShowInvoice(true);
-      enqueueSnackbar(data.message, { variant: "success" });
     },
     onError: (error) => {
       const errMsg =
         error?.response?.data?.message || error?.message || "Payment failed";
-      setMessage(errMsg);
+      enqueueSnackbar(errMsg, { variant: "error" });
       setOrderInfo(null);
       setStatus("failed");
-      setShowInvoice(true);
-      enqueueSnackbar(errMsg, { variant: "error" });
+    },
+    onSettled: () => {
+      localStorage.clear();
+      // localStorage.removeItem("saved_cart");
+      // localStorage.removeItem("saved_customer");
     },
   });
 
   useEffect(() => {
     if (!tapId) {
-      setMessage("Invalid link: no transaction ID found.");
+      setInvalidLink(true);
       return;
     }
 
@@ -51,15 +51,12 @@ const PaymentStatus = () => {
   }, [tapId]);
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen bg-[#121212] text-[#f5f5f5]">
-      <h2 className="text-2xl font-bold mb-4">Order Status</h2>
+    <div className="min-h-screen bg-[#121212] text-[#f5f5f5] flex flex-col items-center">
+      <h2 className="text-2xl font-bold mb-6 mt-5">Order Status</h2>
 
-      {verifyMutation.isPending ? (
-        <p className="text-[#ababab]">Please wait, confirming payment...</p>
-      ) : (
+      {invalidLink ? (
         <div className="text-center">
-          <p className="text-lg">{message}</p>
-
+          <p className="text-lg">Invalid link: no transaction ID found.</p>
           <button
             onClick={() => navigate("/")}
             className="mt-6 bg-[#025cca] px-6 py-2 rounded-lg font-semibold"
@@ -67,14 +64,12 @@ const PaymentStatus = () => {
             Return to Home
           </button>
         </div>
-      )}
-
-      {showInvoice && (
-        <Invoice
-          orderInfo={orderInfo}
-          status={status}
-          setShowInvoice={setShowInvoice}
-        />
+      ) : verifyMutation.isPending ? (
+        <p className="text-[#ababab]">Please wait, confirming payment...</p>
+      ) : (
+        // Once we have a status from the backend, the Invoice IS the page —
+        // no separate message UI underneath it anymore.
+        <Invoice orderInfo={orderInfo} status={status} />
       )}
     </div>
   );

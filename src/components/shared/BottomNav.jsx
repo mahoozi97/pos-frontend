@@ -21,6 +21,8 @@ const BottomNav = () => {
   const [phone, setPhone] = useState("");
 
   const openModal = () => {
+    localStorage.removeItem("saved_cart");
+    localStorage.removeItem("saved_customer");
     dispatch(removeCustomer());
     dispatch(removeAllItems());
     setIsModalOpen(true);

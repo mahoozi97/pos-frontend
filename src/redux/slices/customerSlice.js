@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const initialState = {
+const initialState = JSON.parse(localStorage.getItem("saved_customer")) || {
   orderId: "",
   name: "",
   phone: 0,
@@ -20,8 +20,7 @@ const customerSlice = createSlice({
       state.guests = guests;
     },
     removeCustomer: (state) => {
-      state.orderId = "",
-      state.name = "";
+      ((state.orderId = ""), (state.name = ""));
       state.phone = 0;
       state.guests = 0;
       state.table = null;

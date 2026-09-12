@@ -67,3 +67,13 @@ export const formatDateTime = (isoDate) => {
     minute: "2-digit",
   });
 };
+
+// For DB storage
+export const roundToThree = (value) => {
+  return Number(Math.round(Number(value) + "e3") + "e-3");
+};
+
+// For display in UI
+export const formatCurrency = (value) => {
+  return Number(value).toFixed(3);
+};
